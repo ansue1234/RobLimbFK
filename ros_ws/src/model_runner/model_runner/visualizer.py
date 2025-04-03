@@ -81,7 +81,7 @@ class Visualizer(Node):
         
         self.ax.relim()
         self.ax.autoscale_view()
-        self.ax.legend(loc='upper right', fontsize=18)
+        # self.ax.legend(loc='upper right', fontsize=18)
         if self.goal:
             self.scatter.set_offsets([self.goal.theta_x, self.goal.theta_y])
         plt.draw()
