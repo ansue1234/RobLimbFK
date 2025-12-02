@@ -33,6 +33,10 @@ class Feeder(Node):
         self.current_goal = np.array([self.traj_pts['goal_x'][self.counter], self.traj_pts['goal_y'][self.counter]])
         self.start = Bool()
         self.start.data = False
+        start = Bool()
+        start.data = True
+        self.controller_publisher_.publish(start)
+        self.start = start
     
     def angle_listener_callback(self, msg):
         # gets current angle and compare whether goal is reached
@@ -78,6 +82,7 @@ class Feeder(Node):
             self.goal_publisher_.publish(msg)
             self.controller_publisher_.publish(self.start)
             # self.current_goal = np.array([goal_x, goal_y])
+        self.get_logger().info(f"Received Angles [Feeder]")
                 
 def main(args=None):
     rclpy.init(args=args)

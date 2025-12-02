@@ -106,6 +106,8 @@ class Simulator(Node):
             plt.draw()
             plt.pause(0.0001)
 
+        self._publish_state()
+    
     def throttle_callback(self, msg: Throttle):
         # Update the latest throttle command from incoming messages
         thr_x = msg.throttle_x

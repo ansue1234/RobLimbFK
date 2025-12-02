@@ -94,6 +94,7 @@ class PolicyTimeSeriesRunner(Node):
         
     def angle_listener_callback(self, msg):
         # Shift the previous state.
+        self.get_logger().info("Angle acquired")
         self.past_ang = self.curr_ang
         self.past_time = self.curr_time
         
@@ -168,10 +169,23 @@ class PolicyTimeSeriesRunner(Node):
             if len(self.obs_buffer) > 100:
                 self.obs_buffer.pop(0)
             # self.obs_buffer = np.array([obs_vec])
+        
+        if self.start:
+            self.get_logger().info("start")  
+        if (self.goal is not None):
+            self.get_logger().info("goal") 
+        
         # If the controller is active, a goal is set, and we have a full window, run the policy.
         if self.start and (self.goal is not None) and len(self.obs_buffer) == 100:
         # if self.start and (self.goal is not None):
             self.run_policy()
+        else:
+            throttle = Throttle()
+            # Clip the actions to the desired range (adjust scaling if necessary).
+            throttle.throttle_x = 0.0
+            throttle.throttle_y = 0.0
+            self.throttle_publisher_.publish(throttle)
+            
     
     def run_policy(self):
         """
@@ -197,6 +211,7 @@ class PolicyTimeSeriesRunner(Node):
     def goal_callback(self, msg):
         # Save the latest goal message.
         self.goal = msg
+        self.get_logger().info(f"received Goal")
     
     def controller_state_callback(self, msg):
         self.start = msg.data
